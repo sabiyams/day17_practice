@@ -1,0 +1,46 @@
+table1:Products
+
+CREATE TABLE Products(
+  prod_id INT Primary Key,
+  prod_name VARCHAR(30),
+  category_id INT,
+  price INT
+);
+INSERT INTO Products(prod_id,prod_name,category_id,price)
+VALUES(1,'Laptop',101,50000),
+(2,'Phone',102,20000),
+(3,'Tablet',101,30000),
+(4,'Headphoes',102,5000),
+(5,'Charger',103,1500);
+
+
+table2:categories
+
+CREATE TABLE Categories(
+  cat_id INT Primary Key,
+  cat_name VARCHAR(30),
+  discount INT
+);
+INSERT INTO Categories(category_id,cat_name,discount)
+VALUES(101,'Electronics',10),
+(102,'Mobiles',15),
+(103,'Accessories',20);
+
+Task: Show each product name and its category name. 
+Only show products that have a matching category.
+
+ans:SELECT p.prod_name,c.cat_name
+FROM Products AS p
+INNER JOIN CAT AS c
+ON p.category_id=c.category_id;
+
+Task:Show all products and their category name. If a product has no matching
+ category still show the product without as category.
+
+ans:SELECT p.prod_name,c.cat_name
+FROM Products AS p
+LEFT JOIN Categories AS c
+ON p.category_id=c.cat_id;
+
+
+
